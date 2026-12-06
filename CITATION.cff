@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and this archive."
+type: software
+title: "Adaptive misophonia trigger profiling: analysis code"
+version: 1.0.0
+date-released: 2026-12-06
+doi: 10.5281/zenodo.24909356
+license: MIT
+repository-code: "https://github.com/xnnba1984/adaptive-trigger-profiling"
+authors:
+  - family-names: Wang
+    given-names: Lin
+  - family-names: Xi
+    given-names: Nan Miles
+preferred-citation:
+  type: article
+  title: "Adaptive Testing Maps Individual Misophonia Triggers With Fewer High-Distress Sounds: A Retrospective Evaluation in Three Public Data Sets"
+  year: 2026
+  authors:
+    - family-names: Wang
+      given-names: Lin
+    - family-names: Xi
+      given-names: Nan Miles
