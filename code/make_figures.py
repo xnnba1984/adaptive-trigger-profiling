@@ -32,11 +32,13 @@ DS = ["fgv", "enzler", "iads"]
 LABEL = {"fgv": "Andermane", "enzler": "Enzler", "iads": "Trumbull"}
 SUB = {"fgv": "32 sounds", "enzler": "28 sounds", "iads": "56 of 167 sounds"}
 MM = 1 / 25.4
-W2 = 174 * MM   # Springer double-column width
+W2 = 6.5        # inches: build_paper.py inserts every figure at this width, so sizes below are final sizes
+FINAL_W, MIN_PT = 6.5, 8.0   # house rule 24 and APA 7: figure text at least 8 pt at the printed size
+FS = 8.4        # smallest text in the figures, with headroom for the tight bounding box
 
 plt.rcParams.update({
-    "font.family": "Arial", "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8.5, "xtick.labelsize": 7.5,
-    "ytick.labelsize": 7.5, "legend.fontsize": 7.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
+    "font.family": "Arial", "font.size": FS, "axes.labelsize": 8.8, "axes.titlesize": 9.2, "xtick.labelsize": FS,
+    "ytick.labelsize": FS, "legend.fontsize": FS, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
     "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,
     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "lines.linewidth": 1.6, "lines.markersize": 5,
     "legend.frameon": False, "savefig.dpi": 600, "pdf.fonttype": 42, "ps.fonttype": 42, "axes.titleweight": "bold",
@@ -64,6 +66,13 @@ def save(fig, name):
     fig.savefig(f"{OUT}/{name}.png", dpi=600, bbox_inches="tight", facecolor="white", metadata={"Software": None})
     fig.savefig(f"{OUT}/{name}.pdf", bbox_inches="tight", facecolor="white",
                 metadata={"Creator": None, "Producer": None, "CreationDate": None})
+    # every piece of text at least MIN_PT at the printed width (the PNG is scaled to FINAL_W inches in the article)
+    from PIL import Image
+    scale = FINAL_W / (Image.open(f"{OUT}/{name}.png").size[0] / 600)
+    small = sorted({(t.get_text().strip()[:28], round(t.get_fontsize() * scale, 2)) for t in fig.findobj(matplotlib.text.Text)
+                    if t.get_visible() and t.get_text().strip() and t.get_fontsize() * scale < MIN_PT - 1e-6})
+    assert not small, f"{name}: text below {MIN_PT} pt at the printed width (scale {scale:.3f}): {small[:6]}"
+    print(f"{name}: printed scale {scale:.3f}, smallest text {min(t.get_fontsize() for t in fig.findobj(matplotlib.text.Text) if t.get_visible() and t.get_text().strip()) * scale:.2f} pt")
     plt.close(fig)
 
 
@@ -78,35 +87,36 @@ def panel_title(ax, ds):
 
 # ------------------------------------------------------------------------------------------------ Figure 1: the procedure
 def fig1():
-    fig, ax = plt.subplots(figsize=(W2, 76 * MM))
+    fig = plt.figure(figsize=(W2, 76 * MM))
+    ax = fig.add_axes([0, 0, 1, 1])   # the drawing spans the full printed width
     ax.set_xlim(0, 174)
     ax.set_ylim(-6, 70)
     ax.axis("off")
 
     def box(x, y, w, h, title, body, fc, ec):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=2", fc=fc, ec=ec, lw=0.9))
-        ax.text(x + w / 2, y + h - 2.6, title, ha="center", va="top", fontsize=7.0, fontweight="bold", color=INK)
-        ax.text(x + w / 2, y + h - 7.8, body, ha="center", va="top", fontsize=6.4, color=INK, linespacing=1.35)
+        ax.text(x + w / 2, y + h - 2.6, title, ha="center", va="top", fontsize=8.8, fontweight="bold", color=INK)
+        ax.text(x + w / 2, y + h - 7.8, body, ha="center", va="top", fontsize=FS, color=INK, linespacing=1.3)
 
     def arrow(p, q, color=INK2):
         ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=9, lw=0.9, color=color, shrinkA=0, shrinkB=0))
 
     light, lblue = "#f3f3f3", "#e8f1fc"
-    box(1, 26, 33, 32, "1. Population model", "Mean and covariance\nof the sound ratings,\nestimated on\ntraining people only", light, GRAY)
+    box(1, 26, 33, 32, "1. Population model", "Mean and covariance\nof the sound ratings,\nestimated on training\nparticipants only", light, GRAY)
     box(41, 38, 43, 28, "2. Choose the next sound", "Fewest expected\nmisclassifications\n+ \u03bb \u00d7 Pr(rating \u2265\nhigh-distress threshold)", lblue, BLUE)
-    box(91, 38, 37, 28, "3. Play and rate", "The person rates\nthe sound; this rating\nis also the exposure", lblue, BLUE)
+    box(91, 38, 37, 28, "3. Play and rate", "The person rates\nthe sound. A rating\n\u2265 $\\tau_{\\mathrm{hi}}$ counts as a\nhigh-distress play", lblue, BLUE)
     box(91, 6, 37, 24, "4. Update", "Gaussian conditioning\ngives the posterior\nfor every sound", lblue, BLUE)
     box(41, 6, 43, 24, r"$\mathbfit{K}$ sounds played?", "No: choose the next sound\nYes: stop\n($K$ = 8 in the main analysis)", light, GRAY)
-    box(135, 10, 38, 52, "5. Profile and decision", "Pr(trigger) for every\nsound, played or not\n\nFlag a sound when\nPr(trigger) \u2265 1/(1 + $w$)\n\n$w$: false alarms the\nperson accepts to avoid\none missed trigger", light, GRAY)
+    box(135, 10, 38, 52, "5. Profile and decision", "Pr(trigger) for every\nsound, played or not\n\nClassify as a trigger\nwhen Pr(trigger)\n\u2265 1/(1 + $w$)\n\n$w$: false alarms the\nperson accepts to avoid\none missed trigger", light, GRAY)
     arrow((34.6, 46), (40.4, 50))
     arrow((84.6, 52), (90.4, 52))
     arrow((109.5, 37.4), (109.5, 30.6))
     arrow((90.4, 18), (84.6, 18))
     arrow((62.5, 30.6), (62.5, 37.4))
-    ax.text(64, 34, "no", fontsize=6.2, color=INK2, va="center")
+    ax.text(64, 34, "no", fontsize=FS, color=INK2, va="center")
     ax.plot([62.5, 62.5, 154], [5.4, 0.5, 0.5], color=INK2, lw=0.9, solid_capstyle="butt")
     arrow((154, 0.5), (154, 9.4))
-    ax.text(108, -1.2, "yes: after $K$ sounds", fontsize=6.2, color=INK2, ha="center", va="top")
+    ax.text(108, -1.2, "yes: after $K$ sounds", fontsize=FS, color=INK2, ha="center", va="top")
     save(fig, "fig1")
 
 
@@ -124,18 +134,20 @@ def fig2():
                 ax.plot([lo, hi], [y, y], color=col, lw=1.4, solid_capstyle="round")
                 ax.plot([x], [y], marker=mk, color=col, ms=5.5, mec="white", mew=0.8,
                         label=f"{K} sounds" if (i == 0 and j == 0) else None, zorder=3)
-                ax.text(26, y, f"{x:+.0f}%".replace("-", "−"), va="center", ha="right", fontsize=6.8, color=INK)
+                ax.text(26, y, f"{x:+.0f}%".replace("-", "−"), va="center", ha="right", fontsize=FS, color=INK)
             if j == 0:
                 ylab.append(f"{LABEL[ds]}\n({SUB[ds]})")
                 ypos.append(2 - i)
         ax.axvline(0, color=INK2, lw=0.8)
-        ax.set_xlabel(f"Change relative to the accuracy-optimized fixed form (%)\n{xl}")
+        # outcome as the panel title, so the two-line axis label fits under each panel at the printed size (r3)
+        ax.set_title(xl, loc="left", color=INK, pad=6)
+        ax.set_xlabel("Change relative to the\naccuracy-optimized fixed form (%)")
         grid(ax, "x")
         ax.set_xlim(-68, 28)
         ax.tick_params(axis="y", length=0)
         ax.set_xticks([-60, -40, -20, 0, 20])
         ax.set_xticklabels(["−60", "−40", "−20", "0", "20"])
-        ax.text(-66, 2.75, "Fewer with the adaptive test", fontsize=6.8, color=INK2, va="center")
+        ax.text(-66, 2.75, "Fewer with the adaptive test", fontsize=FS, color=INK2, va="center")
     axes[0].set_yticks(ypos)
     axes[0].set_yticklabels(ylab)
     axes[0].set_ylim(-0.6, 2.95)
@@ -170,11 +182,11 @@ def fig3():
             ax.set_ylim(*ylims[r])
             span = ylims[r][1] - ylims[r][0]
             # label under the dashed line at the right edge, clear of the K = 16 points (the panel title gives the set size)
-            ax.text(Ks[-1] + 5.2, yfull - 0.02 * span, "Full set", fontsize=6.3, color=INK2, va="top", ha="right")
+            ax.text(Ks[-1] + 5.2, yfull - 0.02 * span, "Full set", fontsize=FS, color=INK2, va="top", ha="right")
             if r == 0:
                 ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(5))
                 ax.axhline(base, color=GRAY, lw=1.0, ls=(0, (1, 1.6)))
-                ax.text(Ks[-1] + 5.2, base + 0.02 * span, "Population-mean baseline", fontsize=6.3, color=INK2, va="bottom", ha="right")
+                ax.text(Ks[-1] + 5.2, base + 0.02 * span, "Population-mean baseline", fontsize=FS, color=INK2, va="bottom", ha="right")
             ax.set_xticks(Ks)
             ax.set_xlim(Ks[0] - 1, Ks[-1] + 5.5)
             grid(ax)
@@ -206,7 +218,7 @@ def fig4():
         y = np.arange(len(items))[::-1]
         ax.barh(y, vals, color=[col for _, _, col in items], height=0.62, edgecolor="white", linewidth=1.0)
         for yy, v in zip(y, vals):
-            ax.text(v + max(vals) * 0.015, yy, f"{v:.2f}".rstrip("0").rstrip("."), va="center", fontsize=6.9, color=INK)
+            ax.text(v + max(vals) * 0.015, yy, f"{v:.2f}".rstrip("0").rstrip("."), va="center", fontsize=FS, color=INK)
         ax.set_xlim(0, max(vals) * 1.15)
         ax.set_xlabel("Misclassifications per person")
         grid(ax, "x")
@@ -233,22 +245,27 @@ def fig5():
         xmax = max(x for x, _ in A)
         if xmax > H[j, 0]:   # beyond the most accurate fixed design the hull is flat
             H = np.vstack([H[:j + 1], [xmax, H[j, 1]]])
-        ax.plot(H[:, 0], H[:, 1], color=ORANGE, lw=1.0, ls=(0, (3, 2)), label="Best mixture of fixed designs")
+        ax.plot(H[:, 0], H[:, 1], color=ORANGE, lw=1.0, ls=(0, (3, 2)), label="Fixed-design hull")
         ax.plot(*zip(*Fx), color=ORANGE, marker="s", ms=4, lw=1.2, label="Exposure-penalized fixed forms")
         ax.plot(*zip(*A), color=BLUE, marker="o", ms=4.5, lw=1.6, label="Adaptive")
         i1 = lams.index(1.0)
         ax.plot([A[i1][0]], [A[i1][1]], marker="o", ms=8, mfc="none", mec=BLUE, mew=1.3)
         # lambda = 0 and 1 below their points; lambda = 8 beside its point, on the side clear of the fixed-design curve
         # (offset in points, ha, va, leader line)
-        lab8 = {"fgv": ((-6, 0), "right", "center", False), "enzler": ((-6, -17), "center", "top", True),
-                "iads": ((10, 5), "left", "bottom", True)}
+        # at the printed size the labels for lambda = 0 and 1 collide where the two points lie close together, so there
+        # they sit below left and below right of their points; lambda = 8 in the Enzler panel goes up and right, clear of
+        # the y axis (r3)
+        below, b_left, b_right = ((0, -11), "center", "top", False), ((-3, -11), "right", "top", False), ((3, -11), "left", "top", False)
+        lab = {"fgv": {8.0: ((-6, 0), "right", "center", False), 1.0: b_left, 0.0: b_right},
+               "enzler": {8.0: ((22, 6), "left", "bottom", True), 1.0: below, 0.0: below},
+               "iads": {8.0: ((10, 5), "left", "bottom", True), 1.0: b_left, 0.0: b_right}}
         for lam in [0.0, 1.0, 8.0]:
             k = lams.index(lam)
-            off, ha, va, lead = lab8[ds] if lam == 8.0 else ((0, -11), "center", "top", False)
-            ax.annotate(f"\u03bb = {lam:g}", A[k], xytext=off, textcoords="offset points", fontsize=6.4, color=INK,
+            off, ha, va, lead = lab[ds][lam]
+            ax.annotate(f"\u03bb = {lam:g}", A[k], xytext=off, textcoords="offset points", fontsize=FS, color=INK,
                         ha=ha, va=va, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.5, shrinkA=0.5, shrinkB=3) if lead else None)
         ys = [y for _, y in A] + [y for _, y in Fx]
-        ax.set_ylim(min(ys) - 0.16 * (max(ys) - min(ys)), max(ys) + 0.05 * (max(ys) - min(ys)))
+        ax.set_ylim(min(ys) - 0.27 * (max(ys) - min(ys)), max(ys) + 0.05 * (max(ys) - min(ys)))   # room for the labels below (r3)
         others = [("fixed_aopt_K8", "A-optimal", "^"), ("cat_balanced_K8", "Category-balanced", "D"), ("random_K8", "Random", "X")]
         for key, lab, mk in others:
             if key in cv:
@@ -260,10 +277,10 @@ def fig5():
         grid(ax)
         panel_title(ax, ds)
     h, l = axes[0].get_legend_handles_labels()
-    order = [l.index(x) for x in ["Adaptive", "Exposure-penalized fixed forms", "Best mixture of fixed designs", "A-optimal", "Category-balanced", "Random"] if x in l]
-    fig.legend([h[i] for i in order], [l[i] for i in order], loc="lower center", ncol=6, bbox_to_anchor=(0.5, -0.04),
-               handlelength=1.6, columnspacing=1.2)
-    fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=1.4)
+    order = [l.index(x) for x in ["Adaptive", "Exposure-penalized fixed forms", "Fixed-design hull", "A-optimal", "Category-balanced", "Random"] if x in l]
+    fig.legend([h[i] for i in order], [l[i] for i in order], loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.02),
+               handlelength=1.6, columnspacing=1.6)
+    fig.tight_layout(rect=(0, 0.1, 1, 1), w_pad=1.4)
     save(fig, "fig3")   # manuscript Figure 3: exposure-penalty trade-off
 
 

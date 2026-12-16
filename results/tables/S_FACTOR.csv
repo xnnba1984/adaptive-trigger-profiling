@@ -1,0 +1,13 @@
+Panel,Covariance model,"Misclassifications per person, adaptive / fixed",Reduction in misclassifications [95% CI],Reduction in high-distress plays [95% CI],"Sensitivity difference, points [95% CI]","Change from main covariance, adaptive test [95% CI]"
+Andermane data,Main covariance,1.01 / 1.31,"23% [12%, 34%]","30% [20%, 42%]","+8.8 [+4.5, +12]",—
+Andermane data,"Factor model, q = 1",1 / 1.27,"21% [13%, 31%]","38% [28%, 42%]","+7 [+4.5, +10.1]","−0.01 [−0.14, 0.08]"
+Andermane data,"Factor model, q = 3",1.03 / 1.32,"22% [11%, 31%]","30% [23%, 43%]","+9.3 [+5.3, +11.8]","0.02 [−0.08, 0.12]"
+Andermane data,"Factor model, q = 5",1.04 / 1.3,"20% [10%, 32%]","30% [21%, 43%]","+8.3 [+5, +11.5]","0.03 [−0.07, 0.11]"
+Enzler data,Main covariance,4.25 / 4.71,"10% [−4%, 14%]","40% [28%, 47%]","+6.3 [+1.4, +9.2]",—
+Enzler data,"Factor model, q = 1",4.52 / 4.89,"7% [−2%, 15%]","43% [24%, 47%]","+11.6 [+6.8, +14.7]","0.28 [−0.25, 0.53]"
+Enzler data,"Factor model, q = 3",4.39 / 4.81,"9% [−3%, 15%]","41% [26%, 48%]","+9.6 [+4.2, +12.6]","0.14 [−0.28, 0.43]"
+Enzler data,"Factor model, q = 5",4.29 / 4.67,"8% [−3%, 15%]","40% [28%, 47%]","+6.3 [+2.6, +10.6]","0.04 [−0.32, 0.31]"
+Trumbull data,Main covariance,9.8 / 10.27,"5% [−0.4%, 8%]","33% [19%, 41%]","+5.2 [+2.4, +9.4]",—
+Trumbull data,"Factor model, q = 1",9.97 / 10.64,"6% [1%, 10%]","34% [22%, 44%]","+10.8 [+5.3, +13.6]","0.17 [−0.38, 0.73]"
+Trumbull data,"Factor model, q = 3",9.84 / 10.31,"5% [2%, 10%]","34% [22%, 44%]","+5.2 [+3, +9.9]","0.04 [−0.48, 0.41]"
+Trumbull data,"Factor model, q = 5",9.63 / 10.19,"6% [1%, 10%]","36% [23%, 44%]","+5.3 [+3, +9.6]","−0.17 [−0.45, 0.42]"

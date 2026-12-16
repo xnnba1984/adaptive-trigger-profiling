@@ -1,0 +1,13 @@
+Characteristic,Andermane data,Enzler data,Trumbull data
+Recruitment and setting,Online survey; people with and without misophonia,Online survey; self-report item on intense reactions to particular sounds,Online survey; people with and without misophonia
+People in the analysis (all groups),416,253,377
+People evaluated (misophonia group),220,174,132
+Sounds in the set (per person),32 (32),28 (28),167 (56)
+Rating used,"Mean of six negative-reaction ratings, 0–100","Visual analog scale from 0 (very pleasant) to 100 (very unpleasant), given three times","Composite of valence, similarity to own triggers, and avoidance, 1–9"
+Rating that drives the test,Negative-reaction score,First rating,Aversion score
+Reference standard,The same score,Mean of the second and third ratings,The same score
+Trigger threshold τ / high-distress threshold τhi,50 / 75,75 / 90,7 / 8.5
+"Triggers per person, mean",4.4,11,15.8
+High-distress sounds per person in the full set,1.92,7.02,5.89
+Self-report trigger information,Checklist of eight trigger categories,Free-text trigger list and MisoQuest score,None used
+License,CC BY 4.0,CC BY 4.0,CC0

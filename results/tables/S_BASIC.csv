@@ -1,0 +1,13 @@
+Panel,Sounds played,Outcome,Reduction,Percentile 95% CI (main),Basic 95% CI,"Bias, points","SE, points"
+Andermane data,8,Misclassifications,23%,"[12%, 34%]","[12%, 33%]",−0.05,5.5
+Andermane data,,High-distress plays,30%,"[20%, 42%]","[17%, 39%]",+2,6.1
+Andermane data,12,Misclassifications,21%,"[7%, 36%]","[5%, 35%]",+0.5,7.3
+Andermane data,,High-distress plays,37%,"[29%, 41%]","[33%, 46%]",−2,3.2
+Enzler data,8,Misclassifications,10%,"[−4%, 14%]","[6%, 24%]",−4.5,4.9
+Enzler data,,High-distress plays,40%,"[28%, 47%]","[32%, 52%]",−2.1,5.1
+Enzler data,12,Misclassifications,5%,"[−6%, 14%]","[−4%, 15%]",+0.1,5
+Enzler data,,High-distress plays,44%,"[33%, 49%]","[40%, 56%]",−2.9,4.1
+Trumbull data,8,Misclassifications,5%,"[−0.4%, 8%]","[0.7%, 10%]",−0.2,2.2
+Trumbull data,,High-distress plays,33%,"[19%, 41%]","[25%, 47%]",−2.9,5.4
+Trumbull data,12,Misclassifications,8%,"[2%, 11%]","[5%, 14%]",−1.5,2.5
+Trumbull data,,High-distress plays,33%,"[22%, 40%]","[26%, 44%]",−1.7,4.5

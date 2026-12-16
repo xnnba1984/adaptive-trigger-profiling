@@ -5,3 +5,4 @@ data/raw/
 results/*
 !results/numbers/
 !results/figures/
+!results/tables/

@@ -1,0 +1,7 @@
+Panel,Sounds played,"Misclassifications per person, adaptive / fixed",Reduction in misclassifications [95% CI],"High-distress plays per person, adaptive / fixed",Reduction in high-distress plays [95% CI]
+Andermane data,8,1.01 / 1.31,"23% [12%, 34%]",0.92 / 1.31,"30% [20%, 42%]"
+Andermane data,12,0.66 / 0.83,"21% [7%, 36%]",1.04 / 1.66,"37% [29%, 41%]"
+Enzler data,8,4.25 / 4.71,"10% [−4%, 14%]",1.7 / 2.81,"40% [28%, 47%]"
+Enzler data,12,3.73 / 3.93,"5% [−6%, 14%]",2.25 / 4.03,"44% [33%, 49%]"
+Trumbull data,8,9.8 / 10.27,"5% [−0.4%, 8%]",1.34 / 2.01,"33% [19%, 41%]"
+Trumbull data,12,8.13 / 8.84,"8% [2%, 11%]",1.95 / 2.9,"33% [22%, 40%]"

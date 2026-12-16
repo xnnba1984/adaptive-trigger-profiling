@@ -1,15 +1,19 @@
-# Adaptive misophonia trigger profiling: analysis code
+# Adaptive misophonia trigger profiling: analysis code and extended results
 
 This repository contains the code for the article
 
-> Wang L, Xi NM. Adaptive testing maps individual misophonia triggers with fewer high-distress sounds: a retrospective evaluation in three public data sets.
+> Shi E, Wang L, Francis AL, Xi NM. Adaptive testing maps individual misophonia triggers with fewer high-distress sounds: a retrospective evaluation in three public data sets.
 
-Archived release on Zenodo: https://doi.org/10.5281/zenodo.24909356
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24909355 (all versions). Version 1.1.0 is
+https://doi.org/10.5281/zenodo.25309779 and version 1.0.0 is https://doi.org/10.5281/zenodo.24909356.
 
 The adaptive test chooses each next sound to reduce the expected number of misclassified sounds, with a penalty on
 sounds that are likely to cause high distress. The code replays each participant's ratings through the test, with
 population models fitted only on other participants. It compares the adaptive test with fixed short forms, with
 self-reported triggers and with playing all sounds.
+
+Version 1.1.0 adds the extended methods and results of the article (`docs/`), every result table as a CSV file
+(`results/tables/`) and a script that applies the test to a new sound set (`code/new_sound_set.py`).
 
 ## Data
 
@@ -72,6 +76,8 @@ participant rated a different set of sounds.
 | `equal_exposure.py` | Comparison at equal exposure with the retraining bootstrap | `results/equal_exposure/` |
 | `make_numbers.py` | Every number reported in the article, with its source file | `results/numbers/` |
 | `make_figures.py` | Figures 1 to 6 | `results/figures/` |
+| `export_tables.py` | Every result table as a CSV file | `results/tables/` |
+| `new_sound_set.py` | Fit, evaluate and run the adaptive test on a new sound set | chosen by the user |
 
 `engine.py` holds the population model, the posterior updates and the selection rules. `andermane.py`,
 `andermane_checklist.py`, `enzler.py`, `trumbull.py` and `daily_impact.py` load the data. `trumbull_designs.py`
@@ -81,7 +87,46 @@ builds the fixed short forms for the Trumbull data, and `factor_cov.py` fits the
 
 `results/numbers/NUMBERS.json` lists every number reported in the article with its unrounded value and its source
 file. `results/numbers/NUMBERS.md` shows the same list as a table. `results/figures/` holds the figures of the
-article. These files come from the full runs. The scripts write all other result files when they run.
+article. `results/tables/` holds every table of the article (Tables 1 to 3), its Supplementary Information (Tables
+S1 to S8) and the extended methods and results (Tables E1 to E21) as CSV files. `results/tables/INDEX.csv` lists
+where each table appears. These files come from the full runs. The scripts write all other result files when they
+run.
+
+## Extended methods and results
+
+`docs/extended_methods_and_results.docx` and `docs/extended_methods_and_results.pdf` give the full methods and all
+result tables (Tables E1 to E21). They include the results that the article cites as extended results: every test
+length, all strategies with 12 sounds, every exposure penalty and miss cost, the expanded comparison of bootstrap
+intervals, all settings of the threshold grid, each factor model and the computation times.
+
+## Applying the test to a new sound set
+
+`code/new_sound_set.py` needs only a rating matrix: a CSV file with one row per previous listener and one column per
+sound, in which higher ratings mean a more aversive sound. Empty cells are allowed. The trigger threshold (`--tau`)
+and the high-distress threshold (`--tau-hi`) are set on the rating scale.
+
+```
+python code/new_sound_set.py fit ratings.csv --out model.npz
+python code/new_sound_set.py evaluate ratings.csv --tau 50 --tau-hi 75 --K 8 --lam 1 \
+    --group-col group --eval-group misophonia --out-prefix results/new_set/eval
+python code/new_sound_set.py next model.npz --tau 50 --tau-hi 75 --lam 1 --rated "chewing=82" "rain=10"
+```
+
+`fit` estimates the population model, the mean and covariance of the ratings, and saves it. `evaluate` replays each
+listener's ratings through the adaptive test and the accuracy-optimized fixed form under person-level
+cross-validation, as in the article, and reports misclassifications, high-distress plays, missed triggers, false
+alarms and sensitivity for both designs. Its intervals come from a person-level bootstrap with the fitted models
+held fixed. When listeners rated different subsets of the sounds, each listener is replayed on the sounds that
+listener rated, as for the Trumbull data. `next` is for a live session. It proposes the next sound from the ratings
+given so far and lists the posterior trigger probability and the predicted chance of high distress for every sound.
+`--lam` sets the exposure penalty and `--w` the miss cost. A sound is classified as a trigger when its posterior
+probability reaches 1/(1 + w). Ratings are treated as measured without error. `enzler.py` and `main_bootstrap.py`
+show the model for repeated, noisy ratings.
+
+With the Trumbull rating matrix of the article, `evaluate` reproduces the eight-sound results of the original
+sample for the adaptive test and the accuracy-optimized fixed form. With all 418 participants of the Andermane
+rating table, instead of the 416 whose ratings could be linked to the screening questionnaire, the results differ
+slightly from those of the article.
 
 ## License
 

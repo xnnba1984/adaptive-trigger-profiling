@@ -1,0 +1,28 @@
+Panel,Sounds played,Design,Misclassifications per person,High-distress plays per person,Sensitivity,False alarms per person
+Andermane data,4,Adaptive (λ = 1),1.76,0.68,68%,0.33
+Andermane data,,Accuracy-optimized fixed form,2.08,0.85,60%,0.3
+Andermane data,8,Adaptive (λ = 1),1.01,0.92,81%,0.19
+Andermane data,,Accuracy-optimized fixed form,1.31,1.31,73%,0.1
+Andermane data,12,Adaptive (λ = 1),0.66,1.04,88%,0.14
+Andermane data,,Accuracy-optimized fixed form,0.83,1.66,82%,0.04
+Andermane data,16,Adaptive (λ = 1),0.46,1.11,92%,0.12
+Andermane data,,Accuracy-optimized fixed form,0.55,1.78,88%,0.02
+Andermane data,32,Full set,0,1.92,100%,0
+Enzler data,4,Adaptive (λ = 1),5.14,0.95,71%,2
+Enzler data,,Accuracy-optimized fixed form,5.75,1.31,69%,2.33
+Enzler data,8,Adaptive (λ = 1),4.25,1.7,78%,1.82
+Enzler data,,Accuracy-optimized fixed form,4.71,2.81,72%,1.6
+Enzler data,12,Adaptive (λ = 1),3.73,2.25,82%,1.73
+Enzler data,,Accuracy-optimized fixed form,3.93,4.03,76%,1.26
+Enzler data,16,Adaptive (λ = 1),3.59,2.68,82%,1.61
+Enzler data,,Accuracy-optimized fixed form,3.75,4.56,77%,1.2
+Enzler data,28,Full set,3.26,7.02,81%,1.13
+Trumbull data,4,Adaptive (λ = 1),11.69,0.7,34%,1.18
+Trumbull data,,Accuracy-optimized fixed form,11.98,0.92,31%,1.04
+Trumbull data,8,Adaptive (λ = 1),9.8,1.34,45%,1.16
+Trumbull data,,Accuracy-optimized fixed form,10.27,2.01,40%,0.81
+Trumbull data,12,Adaptive (λ = 1),8.13,1.95,55%,0.98
+Trumbull data,,Accuracy-optimized fixed form,8.84,2.9,48%,0.58
+Trumbull data,16,Adaptive (λ = 1),6.65,2.51,63%,0.84
+Trumbull data,,Accuracy-optimized fixed form,7.57,3.54,55%,0.41
+Trumbull data,56,Full set,0,5.89,100%,0

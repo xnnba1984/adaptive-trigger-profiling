@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06 18:40:30 EST",
+ "built": "2026-12-16 18:55:44 EST",
  "fmt": {
   "ds.fgv.n_total": "416",
   "ds.fgv.n_an": "220",
@@ -28919,6 +28919,618 @@
     ]
    ]
   },
+  "S_BASIC_ALL_FGV": {
+   "header": [
+    "Sounds played",
+    "Quantity",
+    "Estimate",
+    "Percentile 95% CI",
+    "Basic 95% CI",
+    "Excludes zero, percentile / basic"
+   ],
+   "rows": [
+    [
+     "8",
+     "Misclassifications, relative reduction",
+     "23%",
+     "[12%, 34%]",
+     "[12%, 33%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "High-distress plays, relative reduction",
+     "30%",
+     "[20%, 42%]",
+     "[17%, 39%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds, relative reduction",
+     "23%",
+     "[12%, 34%]",
+     "[12%, 33%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications per person, difference",
+     "\u22120.3",
+     "[\u22120.52, \u22120.14]",
+     "[\u22120.46, \u22120.08]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "High-distress plays per person, difference",
+     "\u22120.39",
+     "[\u22120.65, \u22120.23]",
+     "[\u22120.55, \u22120.13]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds per person, difference",
+     "\u22120.3",
+     "[\u22120.52, \u22120.14]",
+     "[\u22120.46, \u22120.08]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Missed triggers per person, difference",
+     "\u22120.39",
+     "[\u22120.55, \u22120.19]",
+     "[\u22120.59, \u22120.24]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity, difference in points",
+     "+8.8",
+     "[+4.5, +12]",
+     "[+5.6, +13.1]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity on unplayed sounds, difference in points",
+     "+31.2",
+     "[+18.1, +48.5]",
+     "[+13.8, +44.2]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Accuracy on unplayed sounds, difference in points",
+     "+1.3",
+     "[+0.6, +2.2]",
+     "[+0.3, +1.9]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "People with \u2265 1 missed trigger among unplayed sounds, difference in points",
+     "\u22126.4",
+     "[\u221213.6, \u22121.8]",
+     "[\u221210.9, +0.9]",
+     "Yes / No"
+    ],
+    [
+     "12",
+     "Misclassifications, relative reduction",
+     "21%",
+     "[7%, 36%]",
+     "[5%, 35%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "High-distress plays, relative reduction",
+     "37%",
+     "[29%, 41%]",
+     "[33%, 46%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds, relative reduction",
+     "21%",
+     "[7%, 36%]",
+     "[5%, 35%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications per person, difference",
+     "\u22120.17",
+     "[\u22120.35, \u22120.05]",
+     "[\u22120.3, 0.01]",
+     "Yes / No"
+    ],
+    [
+     "",
+     "High-distress plays per person, difference",
+     "\u22120.62",
+     "[\u22120.76, \u22120.41]",
+     "[\u22120.83, \u22120.49]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds per person, difference",
+     "\u22120.17",
+     "[\u22120.35, \u22120.05]",
+     "[\u22120.3, 0.01]",
+     "Yes / No"
+    ],
+    [
+     "",
+     "Missed triggers per person, difference",
+     "\u22120.27",
+     "[\u22120.41, \u22120.14]",
+     "[\u22120.41, \u22120.14]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity, difference in points",
+     "+6.2",
+     "[+3.2, +8.9]",
+     "[+3.4, +9.1]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity on unplayed sounds, difference in points",
+     "+58.3",
+     "[+43.7, +63.2]",
+     "[+53.4, +72.9]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Accuracy on unplayed sounds, difference in points",
+     "+0.9",
+     "[+0.2, +1.8]",
+     "[\u22120.05, +1.5]",
+     "Yes / No"
+    ],
+    [
+     "",
+     "People with \u2265 1 missed trigger among unplayed sounds, difference in points",
+     "\u22126.8",
+     "[\u221210, \u22120.4]",
+     "[\u221213.2, \u22123.6]",
+     "Yes / Yes"
+    ]
+   ],
+   "widths": [
+    0.6,
+    2.25,
+    0.65,
+    1.0,
+    1.0,
+    0.75
+   ],
+   "align": [
+    "l",
+    "l",
+    "c",
+    "c",
+    "c",
+    "c"
+   ]
+  },
+  "S_BASIC_ALL_ENZLER": {
+   "header": [
+    "Sounds played",
+    "Quantity",
+    "Estimate",
+    "Percentile 95% CI",
+    "Basic 95% CI",
+    "Excludes zero, percentile / basic"
+   ],
+   "rows": [
+    [
+     "8",
+     "Misclassifications, relative reduction",
+     "10%",
+     "[\u22124%, 14%]",
+     "[6%, 24%]",
+     "No / Yes"
+    ],
+    [
+     "",
+     "High-distress plays, relative reduction",
+     "40%",
+     "[28%, 47%]",
+     "[32%, 52%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds, relative reduction",
+     "18%",
+     "[3%, 25%]",
+     "[12%, 34%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications per person, difference",
+     "\u22120.47",
+     "[\u22120.72, 0.19]",
+     "[\u22121.12, \u22120.21]",
+     "No / Yes"
+    ],
+    [
+     "",
+     "High-distress plays per person, difference",
+     "\u22121.11",
+     "[\u22121.39, \u22120.67]",
+     "[\u22121.56, \u22120.84]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds per person, difference",
+     "\u22120.65",
+     "[\u22120.94, \u22120.1]",
+     "[\u22121.2, \u22120.36]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Missed triggers per person, difference",
+     "\u22120.69",
+     "[\u22121.01, \u22120.15]",
+     "[\u22121.23, \u22120.37]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity, difference in points",
+     "+6.3",
+     "[+1.4, +9.2]",
+     "[+3.3, +11.2]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity on unplayed sounds, difference in points",
+     "+15.8",
+     "[+9.7, +20.3]",
+     "[+11.4, +22]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Accuracy on unplayed sounds, difference in points",
+     "+3.2",
+     "[+0.5, +4.7]",
+     "[+1.8, +6]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "People with \u2265 1 missed trigger among unplayed sounds, difference in points",
+     "\u221218.4",
+     "[\u221228.2, \u22128]",
+     "[\u221228.7, \u22128.6]",
+     "Yes / Yes"
+    ],
+    [
+     "12",
+     "Misclassifications, relative reduction",
+     "5%",
+     "[\u22126%, 14%]",
+     "[\u22124%, 15%]",
+     "No / No"
+    ],
+    [
+     "",
+     "High-distress plays, relative reduction",
+     "44%",
+     "[33%, 49%]",
+     "[40%, 56%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds, relative reduction",
+     "20%",
+     "[2%, 30%]",
+     "[10%, 38%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications per person, difference",
+     "\u22120.2",
+     "[\u22120.6, 0.23]",
+     "[\u22120.62, 0.21]",
+     "No / No"
+    ],
+    [
+     "",
+     "High-distress plays per person, difference",
+     "\u22121.79",
+     "[\u22122, \u22121.14]",
+     "[\u22122.43, \u22121.57]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds per person, difference",
+     "\u22120.47",
+     "[\u22120.83, \u22120.05]",
+     "[\u22120.89, \u22120.11]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Missed triggers per person, difference",
+     "\u22120.66",
+     "[\u22120.99, \u22120.26]",
+     "[\u22121.06, \u22120.33]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity, difference in points",
+     "+6",
+     "[+2.4, +9]",
+     "[+3, +9.6]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity on unplayed sounds, difference in points",
+     "+22.6",
+     "[+15.3, +26]",
+     "[+19.1, +29.9]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Accuracy on unplayed sounds, difference in points",
+     "+2.9",
+     "[+0.3, +5.2]",
+     "[+0.7, +5.6]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "People with \u2265 1 missed trigger among unplayed sounds, difference in points",
+     "\u221235.1",
+     "[\u221245.4, \u221221.8]",
+     "[\u221248.3, \u221224.7]",
+     "Yes / Yes"
+    ]
+   ],
+   "widths": [
+    0.6,
+    2.25,
+    0.65,
+    1.0,
+    1.0,
+    0.75
+   ],
+   "align": [
+    "l",
+    "l",
+    "c",
+    "c",
+    "c",
+    "c"
+   ]
+  },
+  "S_BASIC_ALL_IADS": {
+   "header": [
+    "Sounds played",
+    "Quantity",
+    "Estimate",
+    "Percentile 95% CI",
+    "Basic 95% CI",
+    "Excludes zero, percentile / basic"
+   ],
+   "rows": [
+    [
+     "8",
+     "Misclassifications, relative reduction",
+     "5%",
+     "[\u22120.4%, 8%]",
+     "[0.7%, 10%]",
+     "No / Yes"
+    ],
+    [
+     "",
+     "High-distress plays, relative reduction",
+     "33%",
+     "[19%, 41%]",
+     "[25%, 47%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds, relative reduction",
+     "5%",
+     "[\u22120.4%, 8%]",
+     "[0.7%, 10%]",
+     "No / Yes"
+    ],
+    [
+     "",
+     "Misclassifications per person, difference",
+     "\u22120.47",
+     "[\u22120.92, 0.04]",
+     "[\u22120.98, \u22120.01]",
+     "No / Yes"
+    ],
+    [
+     "",
+     "High-distress plays per person, difference",
+     "\u22120.67",
+     "[\u22120.86, \u22120.33]",
+     "[\u22121.01, \u22120.48]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds per person, difference",
+     "\u22120.47",
+     "[\u22120.92, 0.04]",
+     "[\u22120.98, \u22120.01]",
+     "No / Yes"
+    ],
+    [
+     "",
+     "Missed triggers per person, difference",
+     "\u22120.82",
+     "[\u22121.52, \u22120.37]",
+     "[\u22121.27, \u22120.11]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity, difference in points",
+     "+5.2",
+     "[+2.4, +9.4]",
+     "[+0.9, +7.9]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity on unplayed sounds, difference in points",
+     "+10.4",
+     "[+7.6, +15.5]",
+     "[+5.3, +13.2]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Accuracy on unplayed sounds, difference in points",
+     "+1",
+     "[\u22120.1, +1.9]",
+     "[+0.03, +2]",
+     "No / Yes"
+    ],
+    [
+     "",
+     "People with \u2265 1 missed trigger among unplayed sounds, difference in points",
+     "+0.8",
+     "[\u22123, +3.8]",
+     "[\u22122.3, +4.5]",
+     "No / No"
+    ],
+    [
+     "12",
+     "Misclassifications, relative reduction",
+     "8%",
+     "[2%, 11%]",
+     "[5%, 14%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "High-distress plays, relative reduction",
+     "33%",
+     "[22%, 40%]",
+     "[26%, 44%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds, relative reduction",
+     "8%",
+     "[2%, 11%]",
+     "[5%, 14%]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications per person, difference",
+     "\u22120.71",
+     "[\u22121.1, \u22120.17]",
+     "[\u22121.26, \u22120.33]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "High-distress plays per person, difference",
+     "\u22120.95",
+     "[\u22121.2, \u22120.56]",
+     "[\u22121.35, \u22120.7]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Misclassifications on unplayed sounds per person, difference",
+     "\u22120.71",
+     "[\u22121.1, \u22120.17]",
+     "[\u22121.26, \u22120.33]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Missed triggers per person, difference",
+     "\u22121.12",
+     "[\u22121.73, \u22120.58]",
+     "[\u22121.67, \u22120.51]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity, difference in points",
+     "+7.1",
+     "[+3.5, +10.4]",
+     "[+3.8, +10.6]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Sensitivity on unplayed sounds, difference in points",
+     "+18.9",
+     "[+13.1, +22.6]",
+     "[+15.1, +24.6]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "Accuracy on unplayed sounds, difference in points",
+     "+1.6",
+     "[+0.4, +2.5]",
+     "[+0.7, +2.9]",
+     "Yes / Yes"
+    ],
+    [
+     "",
+     "People with \u2265 1 missed trigger among unplayed sounds, difference in points",
+     "0",
+     "[\u22123.8, +4.5]",
+     "[\u22124.5, +3.8]",
+     "No / No"
+    ]
+   ],
+   "widths": [
+    0.6,
+    2.25,
+    0.65,
+    1.0,
+    1.0,
+    0.75
+   ],
+   "align": [
+    "l",
+    "l",
+    "c",
+    "c",
+    "c",
+    "c"
+   ]
+  },
   "T1": {
    "header": [
     "Characteristic",
@@ -28930,7 +29542,7 @@
     [
      "Recruitment and setting",
      "Online survey; people with and without misophonia",
-     "Online survey; yes/no item on intense reactions to particular sounds",
+     "Online survey; self-report item on intense reactions to particular sounds",
      "Online survey; people with and without misophonia"
     ],
     [
@@ -28954,20 +29566,20 @@
     [
      "Rating used",
      "Mean of six negative-reaction ratings, 0\u2013100",
-     "Visual analog scale from 0 (highly pleasant) to 100 (highly unpleasant), given three times",
+     "Visual analog scale from 0 (very pleasant) to 100 (very unpleasant), given three times",
      "Composite of valence, similarity to own triggers, and avoidance, 1\u20139"
     ],
     [
      "Rating that drives the test",
-     "The single rating",
+     "Negative-reaction score",
      "First rating",
-     "The single rating"
+     "Aversion score"
     ],
     [
      "Reference standard",
-     "The same rating",
+     "The same score",
      "Mean of the second and third ratings",
-     "The same rating"
+     "The same score"
     ],
     [
      "Trigger threshold \u03c4 / high-distress threshold \u03c4hi",
@@ -28989,7 +29601,7 @@
     ],
     [
      "Self-report trigger information",
-     "Checklist of 8 trigger categories",
+     "Checklist of eight trigger categories",
      "Free-text trigger list and MisoQuest score",
      "None used"
     ],
@@ -30407,7 +31019,7 @@
      "43% [38%, 47%]"
     ],
     [
-     "Original study's misophonia definition (*n*\u00a0=\u00a078) [95% CI]",
+     "Original study\u2019s misophonia definition (*n*\u00a0=\u00a078) [95% CI]",
      "8",
      "11% [\u22128%, 19%]",
      "40% [25%, 49%]"
@@ -30484,14 +31096,14 @@
     [
      "Models fitted to misophonia training participants only [95% CI]",
      "8",
-     "3% [\u22126%, 4.1%]",
-     "35.9% [11.8%, 38.9%]"
+     "3% [\u22126%, 4%]",
+     "36% [12%, 39%]"
     ],
     [
      "",
      "12",
      "5.4% [\u22125.8%, 4.6%]",
-     "29.9% [13.5%, 36.8%]"
+     "30% [13%, 37%]"
     ]
    ],
    "widths": [
@@ -30656,11 +31268,11 @@
   "S_UNPL": {
    "header": [
     "Sounds played",
-    "Sensitivity on unplayed sounds, adaptive / fixed",
+    "Sensitivity, adaptive / fixed",
     "Difference, points [95% CI]",
-    "Accuracy on unplayed sounds, adaptive / fixed",
+    "Accuracy, adaptive / fixed",
     "Difference, points [95% CI]",
-    "Misclassified unplayed sounds per person, adaptive / fixed",
+    "Misclassified sounds per person, adaptive / fixed",
     "Reduction [95% CI]"
    ],
    "rows": [
@@ -30729,13 +31341,13 @@
     ]
    ],
    "widths": [
-    0.55,
-    0.95,
-    0.95,
-    0.95,
-    0.95,
-    0.95,
-    1.2
+    0.5,
+    0.76,
+    1.3,
+    0.76,
+    1.09,
+    1.0,
+    1.09
    ],
    "align": [
     "l",
@@ -31255,11 +31867,11 @@
     ]
    ],
    "widths": [
-    1.7,
-    1.3,
-    1.0,
+    1.55,
     1.15,
-    1.35
+    0.95,
+    1.2,
+    1.65
    ]
   },
   "S_RT": {

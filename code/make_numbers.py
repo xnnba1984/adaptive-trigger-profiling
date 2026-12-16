@@ -850,17 +850,20 @@ def supp_tables(curves):
         rows.append(["Mean of three ratings as observation and reference [95% CI]" if K == 8 else "", str(K),
                      f"{FMT[f'noisefree.K{K}.err.red']} {FMT[f'noisefree.K{K}.err.red_ci']}", f"{FMT[f'noisefree.K{K}.hi.red']} {FMT[f'noisefree.K{K}.hi.red_ci']}"])
     for K in [8, 12]:
-        rows.append([f"Original study's misophonia definition (*n*\u00a0=\u00a0{FMT['strict.n']}) [95% CI]" if K == 8 else "", str(K),
+        rows.append([f"Original study\u2019s misophonia definition (*n*\u00a0=\u00a0{FMT['strict.n']}) [95% CI]" if K == 8 else "", str(K),
                      f"{FMT[f'strict.K{K}.err.red']} {FMT[f'strict.K{K}.err.red_ci']}", f"{FMT[f'strict.K{K}.hi.red']} {FMT[f'strict.K{K}.hi.red_ci']}"])
     for K in [8, 12]:
         rows.append(["First rating corrected for order drift [95% CI]" if K == 8 else "", str(K),
                      f"{FMT[f'drift.K{K}.err.red']} {FMT[f'drift.K{K}.err.red_ci']}", f"{FMT[f'drift.K{K}.hi.red']} {FMT[f'drift.K{K}.hi.red_ci']}"])
     # cases-only training rows: one block per data set, inserted at the end of each panel
     def cases_rows(ds):
-        d = "1" if ds == "iads" else ""   # Trumbull: one decimal, see the table note
+        # One decimal only where whole percentages would hide that the estimate lies above its interval
+        # (Trumbull, 12 sounds, misclassifications; Supplementary Section S5). r3, 2026-12-07.
+        def cell(K, outcome):
+            k = f"cases.{ds}.K{K}.{outcome}.red" + ("1" if (ds == "iads" and K == 12 and outcome == "err") else "")
+            return f"{FMT[k]} {FMT[k + '_ci']}"
         return [["Models fitted to misophonia training participants only [95% CI]" if K == 8 else "", str(K),
-                 f"{FMT[f'cases.{ds}.K{K}.err.red{d}']} {FMT[f'cases.{ds}.K{K}.err.red{d}_ci']}",
-                 f"{FMT[f'cases.{ds}.K{K}.hi.red{d}']} {FMT[f'cases.{ds}.K{K}.hi.red{d}_ci']}"] for K in [8, 12]]
+                 cell(K, "err"), cell(K, "hi")] for K in [8, 12]]
     i_enz = next(j for j, r in enumerate(rows) if isinstance(r, dict) and r["panel"] == DSNAME["enzler"])
     rows = rows[:i_enz] + cases_rows("fgv") + rows[i_enz:] + cases_rows("enzler")
     def psens_rows():
@@ -902,9 +905,10 @@ def supp_tables(curves):
     TABLES["S_PERSON"] = {"header": head, "rows": rows, "widths": [0.6, 1.3, 1.05, 1.85, 1.7], "align": ["l", "c", "c", "c", "c"]}
 
     # unplayed sounds: sensitivity and accuracy
-    head = ["Sounds played", "Sensitivity on unplayed sounds, adaptive / fixed", "Difference, points [95% CI]",
-            "Accuracy on unplayed sounds, adaptive / fixed", "Difference, points [95% CI]",
-            "Misclassified unplayed sounds per person, adaptive / fixed", "Reduction [95% CI]"]
+    # the title names the unplayed sounds, so the headers do not repeat it; widths keep every interval on one line (r3)
+    head = ["Sounds played", "Sensitivity, adaptive / fixed", "Difference, points [95% CI]",
+            "Accuracy, adaptive / fixed", "Difference, points [95% CI]",
+            "Misclassified sounds per person, adaptive / fixed", "Reduction [95% CI]"]
     rows = []
     for ds in DS:
         rows.append({"panel": DSNAME[ds]})
@@ -913,7 +917,7 @@ def supp_tables(curves):
             rows.append([str(K), f"{FMT[p + '.sensunpl.ad']} / {FMT[p + '.sensunpl.fx']}", f"{FMT[p + '.sensunpl.d']} {FMT[p + '.sensunpl.d_ci']}",
                          f"{FMT[p + '.accunpl.ad']} / {FMT[p + '.accunpl.fx']}", f"{FMT[p + '.accunpl.d']} {FMT[p + '.accunpl.d_ci']}",
                          f"{FMT[p + '.errunpl.ad']} / {FMT[p + '.errunpl.fx']}", f"{FMT[p + '.errunpl.red']} {FMT[p + '.errunpl.red_ci']}"])
-    TABLES["S_UNPL"] = {"header": head, "rows": rows, "widths": [0.55, 0.95, 0.95, 0.95, 0.95, 0.95, 1.2],
+    TABLES["S_UNPL"] = {"header": head, "rows": rows, "widths": [0.5, 0.76, 1.3, 0.76, 1.09, 1.0, 1.09],
                         "align": ["l", "c", "c", "c", "c", "c", "c"]}
 
     # percentile versus basic bootstrap intervals
@@ -944,7 +948,7 @@ def supp_tables(curves):
         for j, (grp, glab) in enumerate([("all", "All participants"), ("misophonic", "Misophonia group")]):
             p = f"daily.{grp}.{nm}"
             rows.append([lab if j == 0 else "", glab, FMT[p + ".base"], FMT[p + ".prof"], f"{FMT[p + '.inc']} ({FMT[p + '.inc_range']})"])
-    TABLES["S_DAILY"] = {"header": head, "rows": rows, "widths": [1.7, 1.3, 1.0, 1.15, 1.35]}
+    TABLES["S_DAILY"] = {"header": head, "rows": rows, "widths": [1.55, 1.15, 0.95, 1.2, 1.65]}   # two-line header (r3)
 
     # computation time
     if "runtime.fgv.m" in FMT:
@@ -996,20 +1000,20 @@ def supp_tables_s6_s9():
 def table1(info):
     head = ["Characteristic", DSNAME["fgv"], DSNAME["enzler"], DSNAME["iads"]]
     rows = [
-        ["Recruitment and setting", "Online survey; people with and without misophonia", "Online survey; yes/no item on intense reactions to particular sounds",
+        ["Recruitment and setting", "Online survey; people with and without misophonia", "Online survey; self-report item on intense reactions to particular sounds",
          "Online survey; people with and without misophonia"],
         ["People in the analysis (all groups)", FMT["ds.fgv.n_total"], FMT["ds.enzler.n_total"], FMT["ds.iads.n_total"]],
         ["People evaluated (misophonia group)", FMT["ds.fgv.n_an"], FMT["ds.enzler.n_an"], FMT["ds.iads.n_an"]],
         ["Sounds in the set (per person)", f"{FMT['ds.fgv.m']} ({FMT['ds.fgv.m_pp']})", f"{FMT['ds.enzler.m']} ({FMT['ds.enzler.m_pp']})",
          f"{FMT['ds.iads.m']} ({FMT['ds.iads.m_pp']})"],
-        ["Rating used", "Mean of six negative-reaction ratings, 0–100", "Visual analog scale from 0 (highly pleasant) to 100 (highly unpleasant), given three times",
+        ["Rating used", "Mean of six negative-reaction ratings, 0–100", "Visual analog scale from 0 (very pleasant) to 100 (very unpleasant), given three times",
          "Composite of valence, similarity to own triggers, and avoidance, 1–9"],
-        ["Rating that drives the test", "The single rating", "First rating", "The single rating"],
-        ["Reference standard", "The same rating", "Mean of the second and third ratings", "The same rating"],
+        ["Rating that drives the test", "Negative-reaction score", "First rating", "Aversion score"],
+        ["Reference standard", "The same score", "Mean of the second and third ratings", "The same score"],
         ["Trigger threshold τ / high-distress threshold τhi", "50 / 75", "75 / 90", "7 / 8.5"],
         ["Triggers per person, mean", FMT["main.fgv.K8.ntrig"], FMT["main.enzler.K8.ntrig"], FMT["main.iads.K8.ntrig"]],
         ["High-distress sounds per person in the full set", FMT["main.fgv.K8.full.hi"], FMT["main.enzler.K8.full.hi"], FMT["main.iads.K8.full.hi"]],
-        ["Self-report trigger information", "Checklist of 8 trigger categories", "Free-text trigger list and MisoQuest score", "None used"],
+        ["Self-report trigger information", "Checklist of eight trigger categories", "Free-text trigger list and MisoQuest score", "None used"],
         ["License", "CC BY 4.0", "CC BY 4.0", "CC0"],
     ]
     TABLES["T1"] = {"header": head, "rows": rows}
@@ -1100,6 +1104,41 @@ def extra_sensitivity():
         "iads.K8.d_acc_unpl"}, bi["conclusion_changes"]
     assert not bi["intervals"]["fgv.K12.ratio_err"]["pct"][0] <= 1 <= bi["intervals"]["fgv.K12.ratio_err"]["pct"][1]
     assert not bi["intervals"]["fgv.K12.ratio_err"]["basic"][0] <= 1 <= bi["intervals"]["fgv.K12.ratio_err"]["basic"][1]
+
+    # every comparison of the expanded check, for the extended methods and results (r3: the supplement points to it)
+    qlab = [("ratio_err", "Misclassifications, relative reduction"),
+            ("ratio_hi", "High-distress plays, relative reduction"),
+            ("ratio_err_unpl", "Misclassifications on unplayed sounds, relative reduction"),
+            ("d_err", "Misclassifications per person, difference"),
+            ("d_hi", "High-distress plays per person, difference"),
+            ("d_err_unpl", "Misclassifications on unplayed sounds per person, difference"),
+            ("d_fn_all", "Missed triggers per person, difference"),
+            ("d_sens_all", "Sensitivity, difference in points"),
+            ("d_sens_unpl", "Sensitivity on unplayed sounds, difference in points"),
+            ("d_acc_unpl", "Accuracy on unplayed sounds, difference in points"),
+            ("d_any_fn_unpl", "People with \u2265 1 missed trigger among unplayed sounds, difference in points")]
+    assert sorted(k for k, _ in qlab) == sorted({k.split(".")[-1] for k in bi["intervals"]}), "quantities of the expanded check"
+    yn = {True: "Yes", False: "No"}
+    head = ["Sounds played", "Quantity", "Estimate", "Percentile 95% CI", "Basic 95% CI", "Excludes zero, percentile / basic"]
+    nrows, nflip = 0, 0
+    for ds in DS:   # one table per data set, so that each fits on one page (house rule S33)
+        rows = []
+        for K in [8, 12]:
+            for j, (k2, lab) in enumerate(qlab):
+                r = bi["intervals"][f"{ds}.K{K}.{k2}"]
+                if k2.startswith("ratio"):
+                    f = fpct
+                    est, pct, bas = 1 - r["est"], (1 - r["pct"][1], 1 - r["pct"][0]), (1 - r["basic"][1], 1 - r["basic"][0])
+                else:
+                    f = fpp if k2 in ("d_sens_all", "d_sens_unpl", "d_acc_unpl", "d_any_fn_unpl") else fnum
+                    est, pct, bas = r["est"], tuple(r["pct"]), tuple(r["basic"])
+                rows.append([str(K) if j == 0 else "", lab, f(est), ci(*pct, f), ci(*bas, f),
+                             f"{yn[r['excl_pct']]} / {yn[r['excl_basic']]}"])
+                nrows += 1
+                nflip += r["excl_pct"] != r["excl_basic"]
+        TABLES[f"S_BASIC_ALL_{ds.upper()}"] = {"header": head, "rows": rows, "widths": [0.6, 2.25, 0.65, 1.0, 1.0, 0.75],
+                                               "align": ["l", "l", "c", "c", "c", "c"]}
+    assert nflip == nchg == 11 and nrows == bi["n_checked"] == 66, (nflip, nrows)
 
     # Enzler: order drift across the three presentations, and the primary comparison with the drift removed
     src = "results/sensitivity/enzler_drift.json"

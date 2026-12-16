@@ -54,4 +54,5 @@ full $PY code/equal_exposure.py summarize results/equal_exposure
 
 # numbers and figures
 full $PY code/make_numbers.py
+full $PY code/export_tables.py
 full $PY code/make_figures.py

@@ -1,0 +1,25 @@
+Panel,Analysis,Sounds played,Reduction in misclassifications,Reduction in high-distress plays
+Andermane data,20 random fold assignments: mean (range),8,25% (20% to 28%),30% (24% to 36%)
+Andermane data,,12,20% (18% to 23%),37% (36% to 38%)
+Andermane data,27 threshold and penalty settings: range,8,3% to 25%,24% to 45%
+Andermane data,,12,−2% to 32%,20% to 53%
+Andermane data,Ratings modeled on the logit scale,8,22%,42%
+Andermane data,,12,18%,40%
+Andermane data,Models fitted to misophonia training participants only [95% CI],8,"25% [14%, 36%]","34% [25%, 47%]"
+Andermane data,,12,"20% [9%, 38%]","38% [32%, 47%]"
+Enzler data,Mean of three ratings as observation and reference [95% CI],8,"18% [11%, 25%]","37% [32%, 42%]"
+Enzler data,,12,"26% [16%, 36%]","43% [38%, 47%]"
+Enzler data,Original study’s misophonia definition (n = 78) [95% CI],8,"11% [−8%, 19%]","40% [25%, 49%]"
+Enzler data,,12,"9% [−7%, 19%]","45% [32%, 52%]"
+Enzler data,First rating corrected for order drift [95% CI],8,"8% [−5%, 15%]","43% [28%, 48%]"
+Enzler data,,12,"3% [−6%, 14%]","44% [34%, 50%]"
+Enzler data,Models fitted to misophonia training participants only [95% CI],8,"10% [−5%, 14%]","45% [27%, 50%]"
+Enzler data,,12,"4% [−7%, 13%]","47% [34%, 51%]"
+Trumbull data,Covariance shrinkage 10% (main analysis 30%) [95% CI],8,"4% [0.9%, 7%]","29% [20%, 37%]"
+Trumbull data,,12,"6% [2%, 10%]","35% [27%, 42%]"
+Trumbull data,Covariance shrinkage 50% (main analysis 30%) [95% CI],8,"4% [1%, 7%]","28% [19%, 35%]"
+Trumbull data,,12,"8% [4%, 11%]","31% [24%, 36%]"
+Trumbull data,"Similarity rating alone, thresholds 7 and 9 [95% CI]",8,"5% [2%, 8%]","17% [9%, 25%]"
+Trumbull data,,12,"7% [4%, 9%]","15% [8%, 21%]"
+Trumbull data,Models fitted to misophonia training participants only [95% CI],8,"3% [−6%, 4%]","36% [12%, 39%]"
+Trumbull data,,12,"5.4% [−5.8%, 4.6%]","30% [13%, 37%]"

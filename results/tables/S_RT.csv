@@ -1,0 +1,7 @@
+Setting,Candidate sounds,"Selection step, median (ms)","Selection step, 95th percentile (ms)","Eight-sound test, median (ms)"
+Andermane data,32,0.13,0.17,1.1
+Enzler data,28,0.09,0.1,0.7
+Trumbull data,56,0.3,0.36,2.5
+Synthetic,100,0.96,1.21,7.9
+Synthetic,200,3.66,4.52,30.4
+Synthetic,500,30,36,245
